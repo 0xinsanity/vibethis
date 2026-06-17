@@ -9,6 +9,7 @@ const LOADING_MESSAGES = [
 ];
 
 let loadingInterval = null;
+let currentBuildPrompt = null;
 
 // ─── State transitions ─────────────────────────────────────────────────────
 
@@ -71,6 +72,24 @@ function showResult(data) {
   costEl.textContent = data.monthlyCost ? `💰 ${data.monthlyCost}` : '';
 
   document.getElementById('result-summary').textContent = data.summary || '';
+
+  // Build prompt section — only for vibe_code verdicts with a spec
+  const buildSection = document.getElementById('build-section');
+  if (isVibeCode && data.buildPrompt) {
+    currentBuildPrompt = data.buildPrompt;
+    document.getElementById('build-appname').textContent = data.appName || 'your clone';
+    document.getElementById('build-prompt-text').textContent = data.buildPrompt;
+    // reset copy button state
+    const btn = document.getElementById('copy-prompt-btn');
+    btn.classList.remove('copied');
+    btn.querySelector('.copy-label').textContent = 'Copy build prompt';
+    btn.querySelector('.copy-icon').textContent = '📋';
+    document.getElementById('build-preview').open = false;
+    buildSection.classList.remove('hidden');
+  } else {
+    currentBuildPrompt = null;
+    buildSection.classList.add('hidden');
+  }
 
   showState('result');
 }
@@ -153,6 +172,32 @@ async function runAnalysis() {
 
 document.getElementById('open-options').addEventListener('click', () => {
   chrome.runtime.openOptionsPage();
+});
+
+document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+  if (!currentBuildPrompt) return;
+  const btn = document.getElementById('copy-prompt-btn');
+  const label = btn.querySelector('.copy-label');
+  const icon = btn.querySelector('.copy-icon');
+  try {
+    await navigator.clipboard.writeText(currentBuildPrompt);
+    btn.classList.add('copied');
+    icon.textContent = '✓';
+    label.textContent = 'Copied! Paste into Claude Code';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      icon.textContent = '📋';
+      label.textContent = 'Copy build prompt';
+    }, 2500);
+  } catch {
+    label.textContent = 'Press Ctrl+C to copy';
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('build-prompt-text'));
+    document.getElementById('build-preview').open = true;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
 });
 
 document.getElementById('reanalyze-btn').addEventListener('click', () => {

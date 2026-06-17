@@ -60,6 +60,25 @@
         </div>
 
         <p id="result-summary"></p>
+
+        <!-- Build prompt (vibe_code only) -->
+        <div id="build-section" class="hidden">
+          <div class="build-divider">
+            <span>🚀 Ready to build it?</span>
+          </div>
+          <p class="build-blurb">
+            We wrote a full spec for <strong id="build-appname">your clone</strong>.
+            Copy it straight into Claude Code and let it rip.
+          </p>
+          <button id="copy-prompt-btn" class="btn-copy">
+            <span class="copy-icon">📋</span>
+            <span class="copy-label">Copy build prompt</span>
+          </button>
+          <details id="build-preview">
+            <summary>Preview the spec</summary>
+            <pre id="build-prompt-text"></pre>
+          </details>
+        </div>
       </div>
 
       <div class="result-footer">

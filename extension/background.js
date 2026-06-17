@@ -52,7 +52,22 @@ DO NOT mark as "pay" just because:
 
 If this is not clearly a product/service page (e.g. it's a blog, news site, personal site), still give a verdict but note it in your reasoning.
 
-Respond with ONLY valid JSON (no markdown, no code blocks, no explanation outside the JSON):
+BUILD PROMPT (only when verdict is "vibe_code"):
+If the verdict is "vibe_code", also write a complete, in-depth build specification that the user can paste DIRECTLY into Claude Code (an agentic coding tool) to build the app with zero additional thinking required. If the verdict is "pay", set "buildPrompt" to null.
+
+The buildPrompt must be a self-contained spec written AS AN INSTRUCTION TO CLAUDE CODE (second person, "Build me...", "You are building..."). It must be detailed enough that the user does not have to add anything. Include, using markdown formatting with headers:
+- **What we're building**: 1-2 sentence summary of the clone and who it's for
+- **Tech stack**: concrete, opinionated choices (exact frameworks, libraries, DB, styling) suited to the product. Prefer modern defaults (e.g. Next.js + TypeScript + Tailwind + SQLite/Postgres, or Electron/Expo for desktop/mobile, etc.). Name the specific OSS libraries that solve the hard parts.
+- **Core features**: a numbered list of the MVP features (the 80% that delivers the value), each with a sentence of detail. Be specific to THIS product, not generic.
+- **Data model**: the key entities/tables and their important fields
+- **Architecture & key flows**: how the pieces fit together, important API routes or modules, and how any tricky part (auth, real-time, file handling, external APIs) should be approached with named libraries
+- **UI/pages**: the screens/views to build and what's on each
+- **Step-by-step build plan**: an ordered list of milestones so Claude Code builds it incrementally and runnably
+- **Stretch goals**: a few optional features to add after the MVP works
+
+Make it concrete and tailored to the specific product being analyzed — reference its actual features. Aim for 350-600 words. Use \n for newlines inside the JSON string.
+
+Respond with ONLY valid JSON (no markdown, no code blocks around the whole thing, no explanation outside the JSON):
 {
   "verdict": "pay" or "vibe_code",
   "confidence": <integer 0-100>,
@@ -62,7 +77,9 @@ Respond with ONLY valid JSON (no markdown, no code blocks, no explanation outsid
   "complexity": "low" or "medium" or "high",
   "monthlyCost": "<found price like '$49/mo' or null>",
   "vibeScore": <integer 1-10 where 1=definitely pay, 10=definitely vibe code>,
-  "summary": "<2-3 sentences explaining the verdict>"
+  "summary": "<2-3 sentences explaining the verdict>",
+  "appName": "<short name for the clone you'd build, e.g. 'OpenNotion'>",
+  "buildPrompt": "<the full build spec as described above, or null if verdict is pay>"
 }`;
 
   const response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -75,7 +92,7 @@ Respond with ONLY valid JSON (no markdown, no code blocks, no explanation outsid
     },
     body: JSON.stringify({
       model: 'claude-sonnet-4-6',
-      max_tokens: 1024,
+      max_tokens: 2500,
       messages: [{ role: 'user', content: prompt }],
     }),
   });

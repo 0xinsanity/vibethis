@@ -4,55 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vibe Code It? — Should you build it or pay for it?</title>
-  <meta name="description" content="Stop agonizing over SaaS subscriptions. Get an instant AI verdict on whether to pay for a tool or just vibe code it yourself.">
+  <meta name="description" content="Open source Chrome extension that answers: should you pay for this SaaS or just vibe code it yourself?">
   <meta property="og:title" content="Vibe Code It?">
-  <meta property="og:description" content="Should you pay for that SaaS or build it yourself in a weekend? Find out instantly.">
+  <meta property="og:description" content="Should you pay for that SaaS or build it yourself? Get an instant AI verdict.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Nav -->
   <nav>
     <div class="nav-inner">
-      <a href="/" class="nav-logo">🌟 Vibe Code It?</a>
-      <a href="#install" class="btn-nav">Install Extension</a>
+      <span class="nav-logo">🌟 Vibe Code It?</span>
+      <div class="nav-links">
+        <a href="https://github.com/0xinsanity/vibethis" target="_blank" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          GitHub
+        </a>
+        <a href="https://github.com/0xinsanity/vibethis#install-locally" target="_blank" class="btn-nav">Install Extension</a>
+      </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">Powered by Claude · Free to use (bring your own API key)</div>
-      <h1>
-        Should you pay for this<br>
-        or just <span class="gradient-text">vibe code it</span>?
-      </h1>
-      <p class="hero-sub">
-        Browse to any SaaS site, click the extension, and get an instant AI verdict on
-        whether to pay for it or build it yourself with AI tools in a weekend.
-      </p>
-      <div class="hero-cta">
-        <a href="#install" class="btn-primary">
-          <span>Install Chrome Extension</span>
-          <span class="btn-arrow">→</span>
-        </a>
-        <a href="#how-it-works" class="btn-ghost">See how it works</a>
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="open-source-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        Open Source — MIT License
       </div>
 
-      <!-- Extension popup mockup -->
-      <div class="popup-mockup" aria-hidden="true">
+      <h1>Should you pay for this<br>or just <span class="gradient-text">vibe code it</span>?</h1>
+
+      <p class="hero-sub">
+        A Chrome extension that analyzes any SaaS website and gives you an instant AI verdict —
+        pay for it, or build it yourself with Claude in a weekend?
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://github.com/0xinsanity/vibethis" target="_blank" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          View on GitHub
+        </a>
+        <a href="https://github.com/0xinsanity/vibethis#install-locally" target="_blank" class="btn-ghost">Install instructions →</a>
+      </div>
+    </section>
+
+    <!-- Popup mockup -->
+    <section class="mockup-section">
+      <div class="popup-mockup">
         <div class="mockup-chrome">
-          <div class="mockup-dots">
-            <span></span><span></span><span></span>
-          </div>
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
           <div class="mockup-url">notion.so</div>
         </div>
-        <div class="mockup-popup vibe-code">
-          <div class="mockup-banner">
-            <div class="mockup-verdict">
-              <span>⚡</span>
-              <span>Vibe Code It</span>
-            </div>
+        <div class="mockup-popup">
+          <div class="mockup-banner vibe">
+            <div class="mockup-verdict"><span>⚡</span><span>Vibe Code It</span></div>
             <span class="mockup-conf">87% confident</span>
           </div>
           <div class="mockup-body">
@@ -78,249 +84,52 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Vibe Spectrum -->
-  <section class="spectrum-section" id="spectrum">
-    <div class="container">
-      <h2>The Vibe Spectrum</h2>
-      <p class="section-sub">Every tool falls somewhere between "definitely pay" and "vibe code it in a weekend"</p>
-
-      <div class="spectrum-wrap">
-        <div class="spectrum-bar-wrap">
-          <div class="spectrum-labels">
-            <span class="pay-label">💸 Just Pay</span>
-            <span class="vibe-label">⚡ Vibe Code</span>
-          </div>
-          <div class="spectrum-bar"></div>
-        </div>
-
-        <div class="spectrum-items">
-          <div class="spectrum-item" style="left: 6%">
-            <div class="spectrum-dot pay"></div>
-            <div class="spectrum-name">Stripe</div>
-            <div class="spectrum-reason">PCI compliance, global fraud detection</div>
-          </div>
-          <div class="spectrum-item" style="left: 18%">
-            <div class="spectrum-dot pay"></div>
-            <div class="spectrum-name">Figma</div>
-            <div class="spectrum-reason">Complex WebGL canvas engine</div>
-          </div>
-          <div class="spectrum-item" style="left: 32%">
-            <div class="spectrum-dot pay"></div>
-            <div class="spectrum-name">Datadog</div>
-            <div class="spectrum-reason">Petabyte-scale log ingestion</div>
-          </div>
-          <div class="spectrum-item middle" style="left: 50%">
-            <div class="spectrum-dot mid"></div>
-            <div class="spectrum-name">Linear</div>
-            <div class="spectrum-reason">Depends on team size & needs</div>
-          </div>
-          <div class="spectrum-item" style="left: 66%">
-            <div class="spectrum-dot vibe"></div>
-            <div class="spectrum-name">Notion</div>
-            <div class="spectrum-reason">CRUD + markdown, vibe-able</div>
-          </div>
-          <div class="spectrum-item" style="left: 82%">
-            <div class="spectrum-dot vibe"></div>
-            <div class="spectrum-name">Calendly</div>
-            <div class="spectrum-reason">2 day project with AI</div>
-          </div>
-          <div class="spectrum-item" style="left: 94%">
-            <div class="spectrum-dot vibe"></div>
-            <div class="spectrum-name">Simple CRM</div>
-            <div class="spectrum-reason">Afternoon project, honestly</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="how-section" id="how-it-works">
-    <div class="container">
-      <h2>Get your verdict in seconds</h2>
-      <p class="section-sub">Three steps from curiosity to clarity</p>
-
+    <!-- How it works -->
+    <section class="how-section">
+      <h2>How it works</h2>
       <div class="steps">
         <div class="step">
-          <div class="step-num">01</div>
           <div class="step-icon">🌐</div>
           <h3>Browse to any site</h3>
-          <p>Visit any SaaS, tool, or service you're considering paying for.</p>
+          <p>Visit any SaaS or tool you're thinking about paying for.</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
-          <div class="step-num">02</div>
-          <div class="step-icon">⚡</div>
+          <div class="step-icon">🌟</div>
           <h3>Click the extension</h3>
-          <p>Hit the Vibe Code It? icon in your toolbar. Claude reads the page instantly.</p>
+          <p>Hit the icon in your toolbar. Claude reads the page.</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
-          <div class="step-num">03</div>
           <div class="step-icon">🎯</div>
-          <h3>Get your verdict</h3>
-          <p>See the verdict, confidence score, key reasons, and time-to-build estimate.</p>
+          <h3>Get the verdict</h3>
+          <p>Pay for it or vibe code it — with reasoning and a build estimate.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Example verdicts -->
-  <section class="examples-section" id="examples">
-    <div class="container">
-      <h2>Example verdicts</h2>
-      <p class="section-sub">Real analysis across the spectrum of developer tools</p>
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2>Free and open source</h2>
+      <p>Self-host it, fork it, improve it. Bring your own Anthropic API key.</p>
+      <a href="https://github.com/0xinsanity/vibethis" target="_blank" class="btn-primary large">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        github.com/0xinsanity/vibethis
+      </a>
+    </section>
 
-      <div class="verdict-grid">
+  </main>
 
-        <div class="verdict-card pay">
-          <div class="vc-header">
-            <span class="vc-emoji">💸</span>
-            <div>
-              <div class="vc-product">Stripe</div>
-              <div class="vc-verdict">JUST PAY FOR IT</div>
-            </div>
-            <span class="vc-conf">96%</span>
-          </div>
-          <div class="vc-reasons">
-            <div>✓ PCI DSS compliance takes years to build</div>
-            <div>✓ Fraud detection ML trained on billions of txns</div>
-            <div>✓ Global banking relationships you can't replicate</div>
-          </div>
-          <div class="vc-meta">
-            <span>⏱ 2–3 years</span>
-            <span>📊 Extreme</span>
-            <span>💰 2.9% + 30¢</span>
-          </div>
-        </div>
-
-        <div class="verdict-card vibe">
-          <div class="vc-header">
-            <span class="vc-emoji">⚡</span>
-            <div>
-              <div class="vc-product">Notion</div>
-              <div class="vc-verdict">VIBE CODE IT</div>
-            </div>
-            <span class="vc-conf">87%</span>
-          </div>
-          <div class="vc-reasons">
-            <div>✓ Core is a CRUD app with a Markdown editor</div>
-            <div>✓ No compliance or infrastructure complexity</div>
-            <div>✓ Claude + Cursor = your Notion in 3 days</div>
-          </div>
-          <div class="vc-meta">
-            <span>⏱ 2–3 days</span>
-            <span>📊 Low</span>
-            <span>💰 $16/mo</span>
-          </div>
-        </div>
-
-        <div class="verdict-card pay">
-          <div class="vc-header">
-            <span class="vc-emoji">💸</span>
-            <div>
-              <div class="vc-product">Figma</div>
-              <div class="vc-verdict">JUST PAY FOR IT</div>
-            </div>
-            <span class="vc-conf">94%</span>
-          </div>
-          <div class="vc-reasons">
-            <div>✓ WebGL canvas engine took a team years</div>
-            <div>✓ Real-time collaboration at scale is brutal</div>
-            <div>✓ Design plugin ecosystem is the real moat</div>
-          </div>
-          <div class="vc-meta">
-            <span>⏱ 3–5 years</span>
-            <span>📊 Extreme</span>
-            <span>💰 $15/editor</span>
-          </div>
-        </div>
-
-        <div class="verdict-card vibe">
-          <div class="vc-header">
-            <span class="vc-emoji">⚡</span>
-            <div>
-              <div class="vc-product">Calendly</div>
-              <div class="vc-verdict">VIBE CODE IT</div>
-            </div>
-            <span class="vc-conf">82%</span>
-          </div>
-          <div class="vc-reasons">
-            <div>✓ Google Calendar API + time slot logic = done</div>
-            <div>✓ No specialized infrastructure needed</div>
-            <div>✓ Classic "vibe code on a Saturday" project</div>
-          </div>
-          <div class="vc-meta">
-            <span>⏱ 1–2 days</span>
-            <span>📊 Low</span>
-            <span>💰 $10/mo</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq-section">
-    <div class="container">
-      <h2>Common questions</h2>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>What is "vibe coding"?</summary>
-          <p>Vibe coding means using AI tools (Claude, Cursor, GitHub Copilot, etc.) to build software fast — often in hours or days instead of weeks — by describing what you want and letting the AI write most of the code. The "vibe" part is the casual, flow-state energy of it.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does this work on every website?</summary>
-          <p>It works best on SaaS product pages, pricing pages, and software tools. For sites without product info (blogs, news sites), it'll still give a verdict but with lower confidence. It won't work on browser-internal pages (chrome://, extensions, etc.).</p>
-        </details>
-        <details class="faq-item">
-          <summary>How does it analyze the page?</summary>
-          <p>The extension reads the current page's text content — title, descriptions, pricing info, feature lists, and headings — then sends that to Claude for analysis. No screenshots, no tracking, no data sent anywhere except Anthropic's API.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How much does it cost?</summary>
-          <p>The extension is free. You provide your own Anthropic API key. Each analysis costs a fraction of a cent (roughly $0.001–0.003 using Claude Sonnet). Most developers spend &lt;$1/month using this regularly.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is my API key safe?</summary>
-          <p>Your API key is stored only in your browser's local storage (Chrome's <code>storage.sync</code>). It's only sent directly to Anthropic's API — never to any third-party server. The extension has no backend.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Install CTA -->
-  <section class="cta-section" id="install">
-    <div class="container">
-      <div class="cta-card">
-        <div class="cta-glow"></div>
-        <h2>Stop wondering. Start vibe coding.</h2>
-        <p>The extension is free. You just need an Anthropic API key.</p>
-        <div class="cta-buttons">
-          <a href="#" class="btn-primary large">
-            Install Chrome Extension — Free
-          </a>
-        </div>
-        <p class="cta-note">
-          Requires an Anthropic API key ·
-          <a href="https://console.anthropic.com/settings/keys" target="_blank">Get one free →</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-logo">🌟 Vibe Code It?</span>
-        <span class="footer-note">Powered by Claude · Not affiliated with Anthropic</span>
-      </div>
+    <div class="footer-inner">
+      <span class="footer-logo">🌟 Vibe Code It?</span>
+      <span class="footer-note">
+        Open source · MIT ·
+        <a href="https://github.com/0xinsanity/vibethis" target="_blank">GitHub</a>
+        · Powered by Claude
+      </span>
     </div>
   </footer>
 

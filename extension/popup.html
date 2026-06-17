@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Code It?</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Setup state: no API key -->
+    <div id="setup-state" class="state hidden">
+      <div class="state-icon">🔑</div>
+      <h2>Almost there</h2>
+      <p>Add your Anthropic API key to start getting vibe verdicts.</p>
+      <button id="open-options" class="btn-primary">Set up API Key</button>
+      <a href="https://console.anthropic.com/settings/keys" target="_blank" class="link-small">
+        Get a free API key →
+      </a>
+    </div>
+
+    <!-- Loading state -->
+    <div id="loading-state" class="state hidden">
+      <div class="loading-wrap">
+        <div class="loading-ring"></div>
+        <div class="loading-bolt">⚡</div>
+      </div>
+      <p id="loading-message" class="loading-text">Consulting the vibe oracle...</p>
+    </div>
+
+    <!-- Result state -->
+    <div id="result-state" class="state hidden">
+      <div id="verdict-banner">
+        <div id="verdict-left">
+          <span id="verdict-emoji"></span>
+          <span id="verdict-label"></span>
+        </div>
+        <div id="verdict-confidence"></div>
+      </div>
+
+      <div class="result-body">
+        <p id="result-headline"></p>
+
+        <div class="vibe-meter-wrap">
+          <span class="meter-end-label pay-label">Pay</span>
+          <div class="meter-track">
+            <div class="meter-fill" id="meter-fill"></div>
+            <div class="meter-thumb" id="meter-thumb"></div>
+          </div>
+          <span class="meter-end-label vibe-label">Vibe Code</span>
+        </div>
+
+        <ul id="reasons-list"></ul>
+
+        <div class="meta-row">
+          <div class="meta-chip" id="meta-time"></div>
+          <div class="meta-chip" id="meta-complexity"></div>
+          <div class="meta-chip" id="meta-cost"></div>
+        </div>
+
+        <p id="result-summary"></p>
+      </div>
+
+      <div class="result-footer">
+        <button id="reanalyze-btn" class="btn-ghost-sm">↺ Re-analyze</button>
+        <button id="settings-btn" class="btn-ghost-sm">⚙ Settings</button>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-state" class="state hidden">
+      <div class="state-icon">😬</div>
+      <h2>Something went wrong</h2>
+      <p id="error-message"></p>
+      <button id="retry-btn" class="btn-primary">Try Again</button>
+      <button id="error-settings-btn" class="btn-ghost-sm" style="margin-top:8px">⚙ Settings</button>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

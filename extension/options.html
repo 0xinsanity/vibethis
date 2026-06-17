@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Code It? — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">🌟 Vibe Code It?</div>
+      <p class="subtitle">Settings</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Anthropic API Key</h2>
+        <p class="help">
+          Your API key is stored locally and only sent to Anthropic's servers.
+          Never shared with anyone else.
+        </p>
+        <div class="field">
+          <label for="api-key">API Key</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="api-key"
+              placeholder="sk-ant-..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button id="toggle-visibility" class="icon-btn" title="Show/hide key">👁</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="save-btn" class="btn-primary">Save Key</button>
+          <button id="clear-btn" class="btn-danger">Clear Key</button>
+        </div>
+        <div id="status-msg" class="status hidden"></div>
+      </section>
+
+      <section class="card info-card">
+        <h3>How to get an API key</h3>
+        <ol>
+          <li>Go to <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a></li>
+          <li>Sign in or create a free account</li>
+          <li>Click <strong>Create Key</strong></li>
+          <li>Paste it above and click Save</li>
+        </ol>
+        <p class="note">Usage is billed per-request at a very low cost — analyzing a website costs less than a fraction of a cent.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Vibe Code It? · Powered by Claude</p>
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
